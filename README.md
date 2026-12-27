@@ -6,7 +6,9 @@
 
 ## 玩
 
-刚克隆下来时先构建一次（需要 Node.js）：
+**在线玩：<https://liyucheng1997.github.io/509_game-zombies-war/>**（首次要下载约 150 MB，请用电脑上的 Chrome / Edge）
+
+想离线玩，克隆下来后先构建一次（需要 Node.js）：
 
 ```powershell
 npm install
