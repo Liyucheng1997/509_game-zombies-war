@@ -1,0 +1,4 @@
+"""Cuts Noto Sans SC / Noto Serif SC (SIL OFL) down to the characters on screen."""
+import glob, os, re, json; from fontTools import subset; from fontTools.ttLib import TTFont; from fontTools.varLib import instancer
+R = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); os.makedirs(R + '/src/fonts', exist_ok=True); t = ''.join(open(f, encoding='utf8').read() for f in glob.glob(R + '/src/*.js') + [R + '/index.html', R + '/data/lines.json', R + '/Tools/world/gen_world.py']); c = ''.join(sorted(set(re.sub(r'[\x00-\x1f]', '', t)) | set(map(chr, range(32, 127)))))
+for f, w, o in (('NotoSansSC-VF.ttf', 500, 'text'), ('NotoSerifSC-VF.ttf', 900, 'title')): v = instancer.instantiateVariableFont(TTFont('C:/Windows/Fonts/' + f), {'wght': w}); s = subset.Subsetter(subset.Options()); s.populate(text=c); s.subset(v); v.flavor = 'woff2'; v.save(f'{R}/src/fonts/{o}.woff2'); print(o, os.path.getsize(f'{R}/src/fonts/{o}.woff2') // 1024, 'KB')

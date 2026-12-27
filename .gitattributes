@@ -1,0 +1,2 @@
+public/a/* -text
+*.bat text eol=crlf

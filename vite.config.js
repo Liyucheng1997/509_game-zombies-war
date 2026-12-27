@@ -1,0 +1,3 @@
+import { defineConfig } from 'vite';
+// classic script output so that the built page also opens from disk
+export default defineConfig({ base: './', publicDir: 'public', server: { port: 5509, strictPort: true, watch: { ignored: ['**/Art/**', '**/Saved/**', '**/public/a/**'] } }, build: { outDir: 'dist', assetsInlineLimit: 1e7, chunkSizeWarningLimit: 4000, modulePreload: false, rollupOptions: { output: { format: 'iife', inlineDynamicImports: true, entryFileNames: 'game.js', assetFileNames: '[name][extname]' } } }, plugins: [{ name: 'classic', enforce: 'post', transformIndexHtml: (h) => h.replace(/<script type="module"[^>]*src="([^"]+)"><\/script>/, '').replace('</body>', '<script src="./game.js"></script></body>') }] });
